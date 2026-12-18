@@ -14,11 +14,11 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 20px 14px 48px;
+      padding: 16px 12px 40px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--sfondo);
       color: var(--testo);
-      line-height: 1.65;
+      line-height: 1.6;
     }
     .contenitore {
       max-width: 840px;
@@ -26,7 +26,7 @@
       background: #FFFFFF;
       border: 1px solid var(--bordo);
       border-radius: 16px;
-      padding: 24px 24px 28px;
+      padding: 22px 20px 26px;
     }
     .barra-top {
       display: flex;
@@ -34,7 +34,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .brand {
       font-size: 1.35rem;
@@ -44,7 +44,6 @@
     .brand .tig { color: var(--rosso); }
     .brand .piu { color: var(--testo); }
 
-    /* Tendina bandierine */
     .lang-wrap {
       position: relative;
       display: inline-block;
@@ -126,24 +125,24 @@
     h1 {
       margin: 6px 0 14px;
       color: var(--rosso);
-      font-size: 1.68rem;
+      font-size: 1.55rem;
       line-height: 1.25;
     }
     h2 {
-      margin-top: 26px;
+      margin-top: 24px;
       margin-bottom: 10px;
       color: var(--rosso);
-      font-size: 1.14rem;
+      font-size: 1.1rem;
       border-bottom: 1px solid var(--bordo);
       padding-bottom: 4px;
     }
     h3 {
-      margin-top: 16px;
+      margin-top: 14px;
       margin-bottom: 6px;
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: #222222;
     }
-    p, li { font-size: 0.96rem; }
+    p, li { font-size: 0.94rem; }
     ul { padding-left: 20px; }
     li { margin-bottom: 6px; }
     .meta {
@@ -151,15 +150,15 @@
       border: 1px solid var(--bordo);
       border-radius: 10px;
       padding: 12px 14px;
-      font-size: 0.92rem;
-      margin-bottom: 18px;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
     }
     .avviso {
       background: #FFF8E1;
       border: 1px solid #FFE082;
       border-radius: 10px;
       padding: 12px 14px;
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       margin: 14px 0;
     }
     code {
@@ -170,8 +169,8 @@
     }
     a { color: var(--rosso); }
     @media (max-width: 600px) {
-      .contenitore { padding: 18px 15px 24px; }
-      h1 { font-size: 1.42rem; }
+      .contenitore { padding: 16px 14px 22px; }
+      h1 { font-size: 1.35rem; }
     }
   </style>
 </head>
@@ -194,10 +193,10 @@
 
   <script>
     // =========================================================================
-    // COMPILA QUI SOLO QUESTI 2 DATI (valgono automaticamente per tutte le lingue):
+    // COMPILA QUI IL TITOLARE (vale automaticamente per tutte le 5 lingue):
     // =========================================================================
     const TITOLARE = "[INSERISCI QUI NOME E COGNOME DEL TITOLARE]";
-    const DATA_AGGIORNAMENTO = "[INSERISCI LA DATA, es. 18/12/2026]";
+    const DATA_AGGIORNAMENTO = "18/12/2026";
     const EMAIL_CONTATTO = "tigpiu@outlook.com";
     // =========================================================================
 
@@ -243,12 +242,13 @@
           <h3>A) Uso pubblico (Traduttore, Dizionario, Coniugatore, Regole, Salvate)</h3>
           <ul>
             <li><strong>Testi inseriti per la traduzione o la ricerca:</strong> quando utilizzi il traduttore, il testo inserito viene inviato tramite connessione cifrata (HTTPS) al server dell'app e successivamente alle API di intelligenza artificiale (<strong>Google Gemini API — piano a pagamento</strong>) esclusivamente per generare la traduzione richiesta. Il server di <strong>tIG+</strong> non registra né conserva nei log le frasi inserite dagli utenti. Nell'ambito del servizio a pagamento di Google Gemini API, i testi inviati non vengono utilizzati da Google per addestrare o migliorare i propri modelli.</li>
+            <li><strong>Immagini, fotocamera e documenti (PDF, Word, TXT):</strong> se selezioni un'immagine dalla galleria, scatti una foto con la fotocamera o carichi un documento nel traduttore, il file viene letto istantaneamente <strong>solo nella memoria volatile (RAM)</strong> del server (e, per foto o PDF scansionati, inviato a <strong>Google Gemini API — piano a pagamento</strong>) al solo fine di riconoscere il testo e tradurlo. <strong>Nessuna immagine o documento viene salvato sul server né su Supabase Storage</strong>: tutti i file originali restano esclusivamente sul dispositivo dell'utente.</li>
             <li><strong>Dettatura vocale (Microfono):</strong> se attivi il microfono nella schermata del traduttore per dettare una frase in italiano, il riconoscimento vocale è gestito dal servizio di sistema del tuo dispositivo (es. servizi vocali Google su Android o del browser). <strong>tIG+</strong> non registra né salva file audio provenienti dalla dettatura.</li>
-            <li><strong>Cronologia e Preferiti locali:</strong> le traduzioni salvate nella scheda <em>"Salvate"</em> e le preferenze dell'app restano memorizzate <strong>esclusivamente nella memoria locale del tuo dispositivo</strong> e non vengono inviate a nessun server. Puoi cancellarle in qualsiasi momento dall'app o disinstallando l'applicazione.</li>
+            <li><strong>Cronologia e Preferiti locali:</strong> le traduzioni testuali salvate nella scheda <em>"Salvate"</em> e le preferenze dell'app restano memorizzate <strong>esclusivamente nella memoria locale del tuo dispositivo</strong> (mai file o foto originali) e non vengono inviate a nessun server. Puoi cancellarle in qualsiasi momento dall'app o disinstallando l'applicazione.</li>
             <li><strong>Valutazioni delle traduzioni (voti da 1 a 10):</strong> se scegli facoltativamente di votare una traduzione, vengono salvati sul database (<strong>Supabase</strong>) il testo originale, la traduzione proposta e il voto numerico, <strong>in forma anonima</strong> (senza alcun collegamento a nome, email, account o indirizzo IP), al solo scopo di migliorare la qualità delle traduzioni ed evitare la ripetizione di traduzioni errate.</li>
             <li><strong>Sicurezza tecnica e protezione anti-abuso (Indirizzo IP):</strong> per prevenire utilizzi automatizzati e copiature massive del servizio (rate limiting), l'indirizzo IP della richiesta viene mantenuto esclusivamente in modo temporaneo nella memoria volatile (RAM) del server per un massimo di 60 minuti, senza essere salvato su disco o database.</li>
           </ul>
-          <div class="avviso"><strong>Avvertenza importante:</strong> evita di inserire dati personali, sensibili, sanitari o riservati (tuoi o di altre persone) nei campi di testo del traduttore, soprattutto nel caso in cui tu decida di inviare una valutazione della traduzione.</div>
+          <div class="avviso"><strong>Avvertenza importante:</strong> evita di inserire o fotografare dati personali, sensibili, sanitari o riservati (tuoi o di altre persone) nei campi o nei file inviati al traduttore, soprattutto se decidi di inviare una valutazione della traduzione.</div>
 
           <h3>B) Sezione Riservata (Collaboratori Lettori e Amministratori)</h3>
           <p>L'app <strong>non consente la registrazione autonoma di account</strong> da parte del pubblico. Gli account riservati (<em>Lettori</em> e <em>Amministratori</em>) vengono creati esclusivamente su invito e accordo diretto con i gestori del progetto per contribuire alla raccolta vocale e al miglioramento linguistico.</p>
@@ -259,7 +259,7 @@
 
           <h2>4. Basi giuridiche del trattamento</h2>
           <ul>
-            <li><strong>Esecuzione del servizio richiesto</strong> (art. 6, par. 1, lett. b GDPR): traduzione, ricerca nel dizionario, coniugazione dei verbi.</li>
+            <li><strong>Esecuzione del servizio richiesto</strong> (art. 6, par. 1, lett. b GDPR): traduzione di testi, immagini o documenti, ricerca nel dizionario, coniugazione dei verbi.</li>
             <li><strong>Legittimo interesse del Titolare</strong> (art. 6, par. 1, lett. f GDPR): sicurezza tecnica contro abusi (rate limiting in RAM) e miglioramento qualitativo del traduttore tramite voti anonimi.</li>
             <li><strong>Consenso / partecipazione volontaria dell'interessato</strong> (art. 6, par. 1, lett. a GDPR): partecipazione dei Lettori autorizzati alla Stanza Lettura vocale.</li>
           </ul>
@@ -268,16 +268,16 @@
           <p>Per l'erogazione tecnica del servizio, <strong>tIG+</strong> si avvale dei seguenti fornitori infrastrutturali:</p>
           <ul>
             <li><strong>Render Services, Inc.</strong> — hosting del server applicativo API.</li>
-            <li><strong>Google LLC (Google Gemini API — Paid Services)</strong> — elaborazione automatica delle traduzioni e delle coniugazioni non presenti negli archivi locali.</li>
+            <li><strong>Google LLC (Google Gemini API — Paid Services)</strong> — elaborazione automatica di traduzioni, riconoscimento testo da foto/PDF scansionati e coniugazioni non presenti negli archivi locali.</li>
             <li><strong>Supabase, Inc.</strong> — database e archivio privato protetto per voti anonimi, regole linguistiche, account riservati e registrazioni vocali dei Lettori.</li>
           </ul>
           <p>Alcuni di questi fornitori possono trattare dati tecnici anche al di fuori dello Spazio Economico Europeo sulla base di garanzie adeguate previste dal GDPR (quali Clausole Contrattuali Standard o decisioni di adeguatezza applicabili).</p>
 
           <h2>6. Periodo di conservazione dei dati</h2>
           <ul>
-            <li><strong>Frasi inviate al traduttore:</strong> non conservate sul server di <strong>tIG+</strong> (elaborazione istantanea).</li>
+            <li><strong>Frasi, immagini, foto e documenti inviati al traduttore:</strong> non conservati sul server di <strong>tIG+</strong> (elaborazione istantanea in RAM).</li>
             <li><strong>Indirizzi IP per protezione anti-abuso:</strong> massimo 60 minuti nella sola memoria volatile (RAM).</li>
-            <li><strong>Cronologia e preferiti sul dispositivo:</strong> fino alla cancellazione da parte dell'utente o disinstallazione dell'app.</li>
+            <li><strong>Cronologia testuale e preferiti sul dispositivo:</strong> fino alla cancellazione da parte dell'utente o disinstallazione dell'app.</li>
             <li><strong>Valutazioni anonime:</strong> conservate per il tempo necessario al miglioramento e alla correzione del traduttore.</li>
             <li><strong>Account riservati e registrazioni vocali:</strong> conservati fino a richiesta di cancellazione dell'interessato o chiusura del progetto.</li>
           </ul>
@@ -316,23 +316,24 @@
           <h3>A) Ûzo pùblico (Tradutô, Vocabolâio, Vèrbi, Régole, Salvæ)</h3>
           <ul>
             <li><strong>Tèsti scrîti pe tradûe ò çercâ:</strong> quànde ti dêuvii o tradutô, o tèsto scrîto o vén mandòu con conesción cifrâ (HTTPS) a-o server de l'aplicaçión e pöi a-e API de inteligénsa artifiçiâle (<strong>Google Gemini API — servìçio a pagaménto</strong>) sôlo pe fâ a traduçión domandâ. O server de <strong>tIG+</strong> o no scrîve e o no consèrva inti regìstri e frâze mandæ da-i uténti. Into servìçio a pagaménto de Google Gemini API, i tèsti mandæ no són dêuviæ da Google pe amegioâ ò adestrâ i seu modélli.</li>
+            <li><strong>Imàgini, fötocàmera e documénti (PDF, Word, TXT):</strong> se ti càreghi 'n'imàgine da-a galerîa, ti scàtti 'na föto co-a fötocàmera ò ti màndi 'n documénto into tradutô, o file o vén lezûo sùbito <strong>sôlo inta memöia volàtile (RAM)</strong> do server (e, se o l'é 'n'imàgine ò 'n PDF scansionòu, mandòu a <strong>Google Gemini API — servìçio a pagaménto</strong>) sôlo pe estrâe o tèsto e tradûlo. <strong>Nisciùn file ò imàgine o vén salvòu in sciô server ò in sce Supabase Storage</strong>: tùtti i file òriginâli arèstan sôlo in sciô dispoxitîvo de l'uténte.</li>
             <li><strong>Detatûa co-a vôxe (Micròfono):</strong> se ti açéndi o micròfono into tradutô pe detâ 'na frâze in italiàn, o riconosciménto da vôxe o l'é gestîo da-o servìçio do teu teléfono ò browser. <strong>tIG+</strong> a no regìstra e a no sàrva nisciùn file àodio da detatûa.</li>
-            <li><strong>Stöia e Preferîi in sciô teléfono:</strong> e traduçioìn salvæ inta schêda <em>"Salvate"</em> e e preferénse arèstan <strong>sôlo inta memöia do teu dispoxitîvo</strong> e no vénan mandæ a nisciùn server. Ti pêu scancelâle quànde ti veu da drénto l'aplicaçión ò levàndo l'aplicaçión da-o teléfono.</li>
+            <li><strong>Stöia e Preferîi in sciô teléfono:</strong> e traduçioìn de tèsto salvæ inta schêda <em>"Salvate"</em> e e preferénse arèstan <strong>sôlo inta memöia do teu dispoxitîvo</strong> (mâi file ò föto òriginâli) e no vénan mandæ a nisciùn server. Ti pêu scancelâle quànde ti veu da drénto l'aplicaçión ò levàndo l'aplicaçión da-o teléfono.</li>
             <li><strong>Valutaçioìn de traduçioìn (vôti da 1 a 10):</strong> se ti çèrni de dâ 'n vôto a 'na traduçión, vénan salvæ into database (<strong>Supabase</strong>) o tèsto òriginâle, a traduçión propòsta e o nùmero do vôto, <strong>in fórma anònima</strong> (sénsa nómme, email, account ò indirìsso IP), sôlo pe amegioâ a qualitæ de traduçioìn e inpedî che tórnan fêua traduçioìn sbaliæ.</li>
             <li><strong>Seguéssa técnica e proteçión cóntra i abûxi (Indirìsso IP):</strong> pe inpedî ûxi outomatizæ e còpie masìsse do servìçio (rate limiting), l'indirìsso IP da domanda o l'arèsta tenporaneaménte sôlo inta memöia volàtile (RAM) do server a-o màscimo pe 60 menûti, sénsa êse scrîto in sciô dìsco ò into database.</li>
           </ul>
-          <div class="avviso"><strong>Avertiménto inportànte:</strong> evîta de métte dâti personâli, delicæ, de salûte ò riservæ (teu ò d'âtre persónn-e) into tradutô, mascimaménte se ti ti decìddi pöi de mandâ 'na valutaçión da traduçión.</div>
+          <div class="avviso"><strong>Avertiménto inportànte:</strong> evîta de métte ò fotografâ dâti personâli, delicæ, de salûte ò riservæ (teu ò d'âtre persónn-e) into tradutô, mascimaménte se ti ti decìddi pöi de mandâ 'na valutaçión da traduçión.</div>
 
           <h3>B) Seçión Riservâ (Letoî colaboratoî e Aministratoî)</h3>
           <p>L'aplicaçión <strong>a no consénte a-o pùblico de registrâse da sôli</strong>. I account riservæ (<em>Letoî</em> e <em>Aministratoî</em>) són creæ sôlo in sce invîto e acòrdio dirètto co-i gestoî do progètto pe agiutâ a racòlta da vôxe e o travàggio in sciâ léngoa.</p>
           <ul>
             <li><strong>Dâti de l'account:</strong> nómme, cognómme, nómme uténte (into formâto <code>cognome.nome</code>), sèsso diciaròu (<code>xx</code>/<code>xy</code> sôlo pe clasificâ e vôxe inte l'archìvio àodio), ròllo e paròlla segétta (conservâ sôlo in fórma cifrâ co-o scistêma crittogràfico <code>PBKDF2-HMAC-SHA256</code>, ch'o no se peu lêze manco da-i aministratoî).</li>
-            <li><strong>Registraçioìn de vôxe (Stànsa de Letûa):</strong> i file àodio registræ con consénso da-i Letoî (<code>.m4a</code> / <code>.webm</code>) són conservæ inte 'n archìvio privòu in sce <strong>Supabase Storage</strong> ligæ a nómme uténte, sèsso, nùmero progresîvo e còdice da frâze lêtia, pe documentâ, tutelâ e studiâ a pronónçia zenéize.</li>
+            <li><strong>Registraçioìn de vôxe (Stànsa de Letûa):</strong> i file àodio registræ con consénso da-i Letoî (<code>.m4a</code> / <code>.webm</code>) són conservæ inte 'n archìvio privòu in sce <strong>Supabase Storage</strong> ligæ a nómme uténte, sèsso, nùmero progresîvo e còdice da frâze lezûa, pe documentâ, tutelâ e studiâ a pronónçia zenéize.</li>
           </ul>
 
           <h2>4. Bâze giurìdiche do trataménto</h2>
           <ul>
-            <li><strong>Ezecuçión do servìçio domandòu</strong> (art. 6, par. 1, lét. b GDPR): traduçión, riçèrca into vocabolâio, coniugaçión di vèrbi.</li>
+            <li><strong>Ezecuçión do servìçio domandòu</strong> (art. 6, par. 1, lét. b GDPR): traduçión de tèsti, imàgini ò documénti, riçèrca into vocabolâio, coniugaçión di vèrbi.</li>
             <li><strong>Interèsse legìtimo do Titolâ</strong> (art. 6, par. 1, lét. f GDPR): seguéssa técnica cóntra i abûxi (rate limiting in RAM) e amegioaménto do tradutô co-i vôti anònimi.</li>
             <li><strong>Consénso / parteçipaçión volontâia</strong> (art. 6, par. 1, lét. a GDPR): parteçipaçión di Letoî outorizæ inta Stànsa de Letûa co-a vôxe.</li>
           </ul>
@@ -341,14 +342,14 @@
           <p>Pe fâ anâ bén o servìçio, <strong>tIG+</strong> a s'apöggia a sti fornitoî chì:</p>
           <ul>
             <li><strong>Render Services, Inc.</strong> — hosting do server de l'aplicaçión API.</li>
-            <li><strong>Google LLC (Google Gemini API — Paid Services)</strong> — elaboraçión outomàtica de traduçioìn e coniugaçioìn che màncan inti archìvi locâli.</li>
+            <li><strong>Google LLC (Google Gemini API — Paid Services)</strong> — elaboraçión outomàtica de traduçioìn, riconosciménto do tèsto da föto/PDF scansionæ e coniugaçioìn che màncan inti archìvi locâli.</li>
             <li><strong>Supabase, Inc.</strong> — database e archìvio privòu protètto pe vôti anònimi, régole da léngoa, account riservæ e registraçioìn de vôxe di Letoî.</li>
           </ul>
           <p>Quarchedùn de sti fornitoî chì o peu tratâ dâti técnici fêua da-o Spàçio Econòmico Eoropêo ascì, in bâze a garanzîe adegoæ prevìste da-o GDPR.</p>
 
           <h2>6. Quànto ténpo són conservæ i dâti</h2>
           <ul>
-            <li><strong>Frâze mandæ a-o tradutô:</strong> no són conservæ in sciô server de <strong>tIG+</strong> (elaboraçión sùbita).</li>
+            <li><strong>Frâze, imàgini, föto e documénti mandæ a-o tradutô:</strong> no són conservæ in sciô server de <strong>tIG+</strong> (elaboraçión sùbita sôlo in RAM).</li>
             <li><strong>Indirìssi IP pe proteçión cóntra i abûxi:</strong> a-o màscimo 60 menûti sôlo inta memöia volàtile (RAM).</li>
             <li><strong>Stöia e preferîi in sciô teléfono:</strong> fìn quànde l'uténte o no i scancèlla ò o no l'elimìna l'aplicaçión.</li>
             <li><strong>Valutaçioìn anònime:</strong> conservæ pe-o ténpo ch'o sèrve a amegioâ e corêze o tradutô.</li>
@@ -389,12 +390,13 @@
           <h3>A) Utilisation publique (Traducteur, Dictionnaire, Conjugueur, Règles, Enregistrées)</h3>
           <ul>
             <li><strong>Textes saisis pour la traduction ou la recherche :</strong> lorsque vous utilisez le traducteur, votre texte est transmis via une connexion chiffrée (HTTPS) au serveur de l'application puis aux API d'intelligence artificielle (<strong>Google Gemini API — service payant</strong>) uniquement pour produire la traduction demandée. Le serveur de <strong>tIG+</strong> n'enregistre ni ne conserve dans ses journaux les phrases saisies par les utilisateurs. Dans le cadre de l'offre payante Google Gemini API, les textes envoyés ne sont pas utilisés par Google pour entraîner ou améliorer ses modèles.</li>
+            <li><strong>Images, appareil photo et documents (PDF, Word, TXT) :</strong> si vous importez une image, prenez une photo ou envoyez un document dans le traducteur, le fichier est lu instantanément <strong>uniquement en mémoire vive (RAM)</strong> sur le serveur (et, pour les images ou PDF numérisés, transmis à <strong>Google Gemini API — service payant</strong>) dans le seul but d'en extraire le texte et de le traduire. <strong>Aucun fichier ni aucune image n'est enregistré sur le serveur ou sur Supabase Storage</strong> : tous les fichiers originaux restent exclusivement sur l'appareil de l'utilisateur.</li>
             <li><strong>Dictée vocale (Microphone) :</strong> si vous activez le micro pour dicter une phrase en italien, la reconnaissance vocale est gérée par le service système de votre appareil (Google ou navigateur). <strong>tIG+</strong> n'enregistre ni ne stocke aucun fichier audio issu de la dictée.</li>
-            <li><strong>Historique et Favoris locaux :</strong> les traductions enregistrées dans l'onglet <em>« Salvate »</em> et vos préférences restent stockées <strong>exclusivement dans la mémoire locale de votre appareil</strong> et ne sont envoyées à aucun serveur. Vous pouvez les supprimer à tout moment depuis l'application ou en la désinstallant.</li>
+            <li><strong>Historique et Favoris locaux :</strong> les traductions textuelles enregistrées dans l'onglet <em>« Salvate »</em> et vos préférences restent stockées <strong>exclusivement dans la mémoire locale de votre appareil</strong> (jamais les photos ou documents originaux) et ne sont envoyées à aucun serveur. Vous pouvez les supprimer à tout moment depuis l'application ou en la désinstallant.</li>
             <li><strong>Évaluations des traductions (notes de 1 à 10) :</strong> si vous choisissez volontairement de noter une traduction, le texte original, la traduction proposée et la note sont enregistrés dans la base de données (<strong>Supabase</strong>) <strong>de manière anonyme</strong> (sans lien avec un nom, un email, un compte ou une adresse IP), uniquement pour améliorer la qualité des traductions et éviter les erreurs répétées.</li>
             <li><strong>Sécurité technique et protection anti-abus (Adresse IP) :</strong> afin d'éviter les usages automatisés et l'extraction massive du service (rate limiting), l'adresse IP de la requête est conservée temporairement uniquement en mémoire vive (RAM) du serveur pendant 60 minutes maximum, sans jamais être écrite sur disque ou en base de données.</li>
           </ul>
-          <div class="avviso"><strong>Avertissement important :</strong> évitez de saisir des données personnelles, sensibles, médicales ou confidentielles (vous concernant ou concernant des tiers) dans le traducteur, en particulier si vous décidez d'envoyer une évaluation.</div>
+          <div class="avviso"><strong>Avertissement important :</strong> évitez de saisir ou de photographier des données personnelles, sensibles, médicales ou confidentielles (vous concernant ou concernant des tiers) dans le traducteur, en particulier si vous décidez d'envoyer une évaluation.</div>
 
           <h3>B) Espace Réservé (Collaborateurs Lecteurs et Administrateurs)</h3>
           <p>L'application <strong>ne permet pas la création autonome de compte</strong> par le public. Les comptes réservés (<em>Lecteurs</em> et <em>Administrateurs</em>) sont créés uniquement sur invitation et accord direct avec les responsables du projet afin de contribuer à la collecte vocale et à l'enrichissement linguistique.</p>
@@ -405,7 +407,7 @@
 
           <h2>4. Bases légales du traitement</h2>
           <ul>
-            <li><strong>Exécution du service demandé</strong> (art. 6, par. 1, let. b RGPD) : traduction, recherche dans le dictionnaire, conjugaison des verbes.</li>
+            <li><strong>Exécution du service demandé</strong> (art. 6, par. 1, let. b RGPD) : traduction de textes, d'images ou de documents, recherche dans le dictionnaire, conjugaison des verbes.</li>
             <li><strong>Intérêt légitime du Responsable</strong> (art. 6, par. 1, let. f RGPD) : sécurité technique contre les abus (rate limiting en RAM) et amélioration du traducteur via les notes anonymes.</li>
             <li><strong>Consentement / participation volontaire</strong> (art. 6, par. 1, let. a RGPD) : participation des Lecteurs autorisés à la Salle de lecture vocale.</li>
           </ul>
@@ -414,16 +416,16 @@
           <p>Pour le fonctionnement technique du service, <strong>tIG+</strong> s'appuie sur les prestataires suivants :</p>
           <ul>
             <li><strong>Render Services, Inc.</strong> — hébergement du serveur API.</li>
-            <li><strong>Google LLC (Google Gemini API — Paid Services)</strong> — traitement automatique des traductions et des conjugaisons absentes des bases locales.</li>
+            <li><strong>Google LLC (Google Gemini API — Paid Services)</strong> — traitement automatique des traductions, reconnaissance de texte sur photos/PDF numérisés et conjugaisons absentes des bases locales.</li>
             <li><strong>Supabase, Inc.</strong> — base de données et stockage privé protégé pour les notes anonymes, règles linguistiques, comptes réservés et enregistrements vocaux des Lecteurs.</li>
           </ul>
           <p>Certains de ces prestataires peuvent traiter des données techniques hors de l'Espace économique européen sur la base de garanties appropriées prévues par le RGPD (Clauses Contractuelles Types ou décisions d'adéquation applicables).</p>
 
           <h2>6. Durée de conservation des données</h2>
           <ul>
-            <li><strong>Phrases envoyées au traducteur :</strong> non conservées sur le serveur de <strong>tIG+</strong> (traitement instantané).</li>
+            <li><strong>Phrases, images, photos et documents envoyés au traducteur :</strong> non conservés sur le serveur de <strong>tIG+</strong> (traitement instantané en RAM).</li>
             <li><strong>Adresses IP pour la protection anti-abus :</strong> 60 minutes maximum en mémoire vive (RAM) uniquement.</li>
-            <li><strong>Historique et favoris sur l'appareil :</strong> jusqu'à leur suppression par l'utilisateur ou la désinstallation de l'application.</li>
+            <li><strong>Historique textuel et favoris sur l'appareil :</strong> jusqu'à leur suppression par l'utilisateur ou la désinstallation de l'application.</li>
             <li><strong>Évaluations anonymes :</strong> conservées le temps nécessaire à l'amélioration du traducteur.</li>
             <li><strong>Comptes réservés et enregistrements vocaux :</strong> conservés jusqu'à la demande de suppression de la personne concernée ou la clôture du projet.</li>
           </ul>
@@ -462,12 +464,13 @@
           <h3>A) Uso público (Traductor, Diccionario, Conjugador, Reglas, Guardadas)</h3>
           <ul>
             <li><strong>Textos introducidos para traducir o buscar:</strong> al usar el traductor, el texto introducido se envía mediante conexión cifrada (HTTPS) al servidor de la aplicación y posteriormente a las API de inteligencia artificial (<strong>Google Gemini API — servicio de pago</strong>) únicamente para generar la traducción solicitada. El servidor de <strong>tIG+</strong> no registra ni guarda en sus logs las frases enviadas por los usuarios. En el plan de pago de Google Gemini API, Google no utiliza los textos enviados para entrenar ni mejorar sus modelos.</li>
+            <li><strong>Imágenes, cámara y documentos (PDF, Word, TXT):</strong> si seleccionas una imagen, haces una foto con la cámara o cargas un documento en el traductor, el archivo se lee al instante <strong>solo en memoria volátil (RAM)</strong> del servidor (y, para imágenes o PDF escaneados, se envía a <strong>Google Gemini API — servicio de pago</strong>) con el único fin de extraer el texto y traducirlo. <strong>Ninguna imagen ni documento se guarda en el servidor ni en Supabase Storage</strong>: todos los archivos originales permanecen exclusivamente en el dispositivo del usuario.</li>
             <li><strong>Dictado por voz (Micrófono):</strong> si activas el micrófono para dictar una frase en italiano, el reconocimiento de voz lo gestiona el servicio del sistema de tu dispositivo (servicios de voz de Google en Android o del navegador). <strong>tIG+</strong> no graba ni almacena archivos de audio del dictado.</li>
-            <li><strong>Historial y Favoritos locales:</strong> las traducciones guardadas en la pestaña <em>«Salvate»</em> y las preferencias de la aplicación permanecen almacenadas <strong>exclusivamente en la memoria local de tu dispositivo</strong> y no se envían a ningún servidor. Puedes borrarlas en cualquier momento desde la app o desinstalándola.</li>
+            <li><strong>Historial y Favoritos locales:</strong> las traducciones de texto guardadas en la pestaña <em>«Salvate»</em> y las preferencias de la aplicación permanecen almacenadas <strong>exclusivamente en la memoria local de tu dispositivo</strong> (nunca fotos o documentos originales) y no se envían a ningún servidor. Puedes borrarlas en cualquier momento desde la app o desinstalándola.</li>
             <li><strong>Valoraciones de traducciones (puntuaciones de 1 a 10):</strong> si decides puntuar una traducción de forma voluntaria, se guardan en la base de datos (<strong>Supabase</strong>) el texto original, la traducción propuesta y la puntuación numérica <strong>de forma anónima</strong> (sin vinculación a nombre, correo, cuenta o dirección IP), con el único fin de mejorar la calidad de las traducciones y evitar repetir errores.</li>
             <li><strong>Seguridad técnica y protección contra abusos (Dirección IP):</strong> para evitar usos automatizados y copias masivas del servicio (rate limiting), la dirección IP de la solicitud se mantiene temporalmente solo en la memoria volátil (RAM) del servidor durante un máximo de 60 minutos, sin guardarse en disco ni en bases de datos.</li>
           </ul>
-          <div class="avviso"><strong>Advertencia importante:</strong> evita introducir datos personales, sensibles, de salud o confidenciales (tuyos o de otras personas) en los campos de texto del traductor, especialmente si decides enviar una valoración.</div>
+          <div class="avviso"><strong>Advertencia importante:</strong> evita introducir o fotografiar datos personales, sensibles, de salud o confidenciales (tuyos o de otras personas) en los campos o archivos enviados al traductor, especialmente si decides enviar una valoración.</div>
 
           <h3>B) Sección Reservada (Colaboradores Lectores y Administradores)</h3>
           <p>La aplicación <strong>no permite el registro autónomo de cuentas</strong> por parte del público. Las cuentas reservadas (<em>Lectores</em> y <em>Administradores</em>) se crean únicamente mediante invitación y acuerdo directo con los gestores del proyecto para colaborar en la recopilación de voz y el desarrollo lingüístico.</p>
@@ -478,7 +481,7 @@
 
           <h2>4. Bases jurídicas del tratamiento</h2>
           <ul>
-            <li><strong>Ejecución del servicio solicitado</strong> (art. 6.1.b RGPD): traducción, búsqueda en el diccionario, conjugación de verbos.</li>
+            <li><strong>Ejecución del servicio solicitado</strong> (art. 6.1.b RGPD): traducción de textos, imágenes o documentos, búsqueda en el diccionario, conjugación de verbos.</li>
             <li><strong>Interés legítimo del Responsable</strong> (art. 6.1.f RGPD): seguridad técnica frente a abusos (rate limiting en RAM) y mejora de calidad mediante valoraciones anónimas.</li>
             <li><strong>Consentimiento / participación voluntaria</strong> (art. 6.1.a RGPD): participación de los Lectores autorizados en la Sala de Lectura de voz.</li>
           </ul>
@@ -487,16 +490,16 @@
           <p>Para la prestación técnica del servicio, <strong>tIG+</strong> utiliza los siguientes proveedores:</p>
           <ul>
             <li><strong>Render Services, Inc.</strong> — alojamiento del servidor API.</li>
-            <li><strong>Google LLC (Google Gemini API — Paid Services)</strong> — procesamiento automático de traducciones y conjugaciones no incluidas en las bases locales.</li>
+            <li><strong>Google LLC (Google Gemini API — Paid Services)</strong> — procesamiento automático de traducciones, reconocimiento de texto de fotos/PDF escaneados y conjugaciones no incluidas en las bases locales.</li>
             <li><strong>Supabase, Inc.</strong> — base de datos y almacenamiento privado protegido para valoraciones anónimas, reglas lingüísticas, cuentas reservadas y grabaciones de voz de los Lectores.</li>
           </ul>
           <p>Algunos de estos proveedores pueden tratar datos técnicos fuera del Espacio Económico Europeo amparados en las garantías adecuadas previstas por el RGPD (Cláusulas Contractuales Tipo o decisiones de adecuación aplicables).</p>
 
           <h2>6. Plazo de conservación de los datos</h2>
           <ul>
-            <li><strong>Frases enviadas al traductor:</strong> no se conservan en el servidor de <strong>tIG+</strong> (procesamiento instantáneo).</li>
+            <li><strong>Frases, imágenes, fotos y documentos enviados al traductor:</strong> no se conservan en el servidor de <strong>tIG+</strong> (procesamiento instantáneo en RAM).</li>
             <li><strong>Direcciones IP para protección contra abusos:</strong> máximo 60 minutos únicamente en memoria volátil (RAM).</li>
-            <li><strong>Historial y favoritos en el dispositivo:</strong> hasta que el usuario los borre o desinstale la aplicación.</li>
+            <li><strong>Historial textual y favoritos en el dispositivo:</strong> hasta que el usuario los borre o desinstale la aplicación.</li>
             <li><strong>Valoraciones anónimas:</strong> conservadas durante el tiempo necesario para mejorar y corregir el traductor.</li>
             <li><strong>Cuentas reservadas y grabaciones de voz:</strong> conservadas hasta que la persona interesada solicite su eliminación o finalice el proyecto.</li>
           </ul>
@@ -535,12 +538,13 @@
           <h3>A) Public Use (Translator, Dictionary, Conjugator, Rules, Saved)</h3>
           <ul>
             <li><strong>Texts entered for translation or lookup:</strong> when you use the translator, your text is sent over an encrypted connection (HTTPS) to the app server and then to the AI API (<strong>Google Gemini API — Paid Services</strong>) solely to generate the requested translation. The <strong>tIG+</strong> server does not log or store sentences entered by users. Under Google Gemini API Paid Services terms, submitted prompts and responses are not used by Google to train or improve its models.</li>
+            <li><strong>Images, camera photos, and documents (PDF, Word, TXT):</strong> if you select an image, take a photo with the camera, or upload a document in the translator, the file is read transiently <strong>in volatile server memory (RAM) only</strong> (and, for images or scanned PDFs, sent to <strong>Google Gemini API — Paid Services</strong>) solely to extract the text and translate it. <strong>No image or document is saved on the server or in Supabase Storage</strong>: all original files remain exclusively on your device.</li>
             <li><strong>Voice Dictation (Microphone):</strong> if you enable the microphone to dictate an Italian phrase, speech recognition is handled by your device's operating system or browser speech service. <strong>tIG+</strong> does not record or store audio from dictation.</li>
-            <li><strong>Local History and Favorites:</strong> translations saved in the <em>"Salvate"</em> tab and your app preferences are stored <strong>exclusively in your device's local storage</strong> and are never sent to any server. You can clear them at any time within the app or by uninstalling the app.</li>
+            <li><strong>Local History and Favorites:</strong> text translations saved in the <em>"Salvate"</em> tab and your app preferences are stored <strong>exclusively in your device's local storage</strong> (never original photos or files) and are never sent to any server. You can clear them at any time within the app or by uninstalling the app.</li>
             <li><strong>Translation Ratings (1–10 scores):</strong> if you optionally choose to rate a translation, the original text, suggested translation, and numerical rating are stored in the database (<strong>Supabase</strong>) <strong>in anonymous form</strong> (with no link to any name, email, account, or IP address), solely to improve translation quality and prevent repeating inaccurate translations.</li>
             <li><strong>Technical Security & Anti-Abuse Protection (IP Address):</strong> to prevent automated scraping and service abuse (rate limiting), the request IP address is held temporarily in volatile server memory (RAM) only for up to 60 minutes, and is never written to disk or databases.</li>
           </ul>
-          <div class="avviso"><strong>Important notice:</strong> please avoid entering personal, sensitive, health-related, or confidential data (about yourself or others) into the translator fields, especially if you choose to submit a rating.</div>
+          <div class="avviso"><strong>Important notice:</strong> please avoid entering or photographing personal, sensitive, health-related, or confidential data (about yourself or others) into the translator, especially if you choose to submit a rating.</div>
 
           <h3>B) Reserved Area (Reader Contributors & Administrators)</h3>
           <p>The app <strong>does not allow public self-registration</strong>. Reserved accounts (<em>Readers</em> and <em>Administrators</em>) are created strictly by invitation and direct agreement with the project maintainers to contribute voice recordings and linguistic improvements.</p>
@@ -551,7 +555,7 @@
 
           <h2>4. Legal Bases for Processing (GDPR)</h2>
           <ul>
-            <li><strong>Performance of the requested service</strong> (Art. 6(1)(b) GDPR): translation, dictionary lookup, and verb conjugation.</li>
+            <li><strong>Performance of the requested service</strong> (Art. 6(1)(b) GDPR): translation of texts, images, or documents, dictionary lookup, and verb conjugation.</li>
             <li><strong>Legitimate interest of the Controller</strong> (Art. 6(1)(f) GDPR): technical security against abuse (in-RAM rate limiting) and quality improvement via anonymous ratings.</li>
             <li><strong>Consent / voluntary participation</strong> (Art. 6(1)(a) GDPR): participation of authorized Readers in the Reading Room voice collection.</li>
           </ul>
@@ -560,16 +564,16 @@
           <p>To operate the service, <strong>tIG+</strong> relies on the following infrastructure providers:</p>
           <ul>
             <li><strong>Render Services, Inc.</strong> — API server hosting.</li>
-            <li><strong>Google LLC (Google Gemini API — Paid Services)</strong> — automated processing of translations and verb conjugations not found in local datasets.</li>
+            <li><strong>Google LLC (Google Gemini API — Paid Services)</strong> — automated processing of translations, text recognition from photos/scanned PDFs, and verb conjugations not found in local datasets.</li>
             <li><strong>Supabase, Inc.</strong> — database and protected private storage for anonymous ratings, language rules, reserved accounts, and Reader voice recordings.</li>
           </ul>
           <p>Some of these providers may process technical data outside the European Economic Area under appropriate GDPR safeguards (such as Standard Contractual Clauses or applicable adequacy decisions).</p>
 
           <h2>6. Data Retention</h2>
           <ul>
-            <li><strong>Sentences sent to the translator:</strong> not stored on the <strong>tIG+</strong> server (transient processing).</li>
+            <li><strong>Sentences, images, photos, and documents sent to the translator:</strong> not stored on the <strong>tIG+</strong> server (transient in-RAM processing).</li>
             <li><strong>IP addresses for anti-abuse protection:</strong> up to 60 minutes in volatile memory (RAM) only.</li>
-            <li><strong>On-device history and favorites:</strong> until deleted by the user or upon uninstalling the app.</li>
+            <li><strong>On-device text history and favorites:</strong> until deleted by the user or upon uninstalling the app.</li>
             <li><strong>Anonymous ratings:</strong> retained as long as needed to improve translation quality.</li>
             <li><strong>Reserved accounts and voice recordings:</strong> retained until the contributor requests deletion or the project ends.</li>
           </ul>
