@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Informativa sulla Privacy — tIG+</title>
+  <style>
+    :root {
+      --rosso: #BA0A30;
+      --testo: #454545;
+      --sfondo: #F7F5F4;
+      --bordo: #E6E0DE;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 14px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--sfondo);
+      color: var(--testo);
+      line-height: 1.65;
+    }
+    .contenitore {
+      max-width: 840px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border: 1px solid var(--bordo);
+      border-radius: 16px;
+      padding: 24px 24px 28px;
+    }
+    .barra-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }
+    .brand .tig { color: var(--rosso); }
+    .brand .piu { color: var(--testo); }
+
+    /* Tendina bandierine */
+    .lang-wrap {
+      position: relative;
+      display: inline-block;
+    }
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      background: #FAF8F7;
+      border: 1px solid #D8D0CE;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--testo);
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    .lang-btn:hover {
+      border-color: var(--rosso);
+      background: #FFF;
+    }
+    .lang-btn svg.flag {
+      width: 22px;
+      height: 15px;
+      border-radius: 2px;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.12);
+      flex-shrink: 0;
+    }
+    .lang-btn .freccia {
+      font-size: 0.7rem;
+      opacity: 0.75;
+      margin-left: 2px;
+    }
+    .lang-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      min-width: 190px;
+      background: #FFFFFF;
+      border: 1px solid var(--bordo);
+      border-radius: 12px;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.12);
+      padding: 6px;
+      z-index: 100;
+      display: none;
+    }
+    .lang-menu.aperto { display: block; }
+    .lang-opt {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--testo);
+      text-align: left;
+    }
+    .lang-opt:hover { background: #FAF8F7; }
+    .lang-opt.attiva {
+      background: #FCE8EC;
+      color: var(--rosso);
+      font-weight: 700;
+    }
+    .lang-opt svg.flag {
+      width: 22px;
+      height: 15px;
+      border-radius: 2px;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.12);
+      flex-shrink: 0;
+    }
+
+    h1 {
+      margin: 6px 0 14px;
+      color: var(--rosso);
+      font-size: 1.68rem;
+      line-height: 1.25;
+    }
+    h2 {
+      margin-top: 26px;
+      margin-bottom: 10px;
+      color: var(--rosso);
+      font-size: 1.14rem;
+      border-bottom: 1px solid var(--bordo);
+      padding-bottom: 4px;
+    }
+    h3 {
+      margin-top: 16px;
+      margin-bottom: 6px;
+      font-size: 1rem;
+      color: #222222;
+    }
+    p, li { font-size: 0.96rem; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    .meta {
+      background: #FAF8F7;
+      border: 1px solid var(--bordo);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+    .avviso {
+      background: #FFF8E1;
+      border: 1px solid #FFE082;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.93rem;
+      margin: 14px 0;
+    }
+    code {
+      background: #F4F1F0;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+    a { color: var(--rosso); }
+    @media (max-width: 600px) {
+      .contenitore { padding: 18px 15px 24px; }
+      h1 { font-size: 1.42rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="contenitore">
+    <div class="barra-top">
+      <div class="brand"><span class="tig">tIG</span><span class="piu">+</span></div>
+      <div class="lang-wrap" id="langWrap">
+        <button type="button" class="lang-btn" id="langBtn" aria-expanded="false" aria-haspopup="listbox">
+          <span id="btnFlag"></span>
+          <span id="btnLabel">Italiano</span>
+          <span class="freccia">▼</span>
+        </button>
+        <div class="lang-menu" id="langMenu" role="listbox"></div>
+      </div>
+    </div>
+
+    <div id="contenuto"></div>
+  </main>
+
+  <script>
+    // =========================================================================
+    // COMPILA QUI SOLO QUESTI 2 DATI (valgono automaticamente per tutte le lingue):
+    // =========================================================================
+    const TITOLARE = "[INSERISCI QUI NOME E COGNOME DEL TITOLARE]";
+    const DATA_AGGIORNAMENTO = "[INSERISCI LA DATA, es. 18/12/2026]";
+    const EMAIL_CONTATTO = "tigpiu@outlook.com";
+    // =========================================================================
+
+    const FLAGS = {
+      it: `<svg class="flag" viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg"><rect width="1" height="2" fill="#009246"/><rect width="1" height="2" x="1" fill="#fff"/><rect width="1" height="2" x="2" fill="#CE2B37"/></svg>`,
+      lij: `<svg class="flag" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg"><rect width="30" height="20" fill="#fff"/><rect x="12" width="6" height="20" fill="#BA0A30"/><rect y="7" width="30" height="6" fill="#BA0A30"/></svg>`,
+      fr: `<svg class="flag" viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg"><rect width="1" height="2" fill="#0055A4"/><rect width="1" height="2" x="1" fill="#fff"/><rect width="1" height="2" x="2" fill="#EF4135"/></svg>`,
+      es: `<svg class="flag" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg"><rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/><rect x="6" y="7.5" width="3" height="5" rx="0.8" fill="#AA151B"/></svg>`,
+      en: `<svg class="flag" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg"><clipPath id="ukc"><path d="M0,0 v30 h60 v-30 z"/></clipPath><g clip-path="url(#ukc)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="3.2"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>`
+    };
+
+    const LINGUE = [
+      { code: "it", nome: "Italiano" },
+      { code: "lij", nome: "Zenéize" },
+      { code: "fr", nome: "Français" },
+      { code: "es", nome: "Español" },
+      { code: "en", nome: "English" }
+    ];
+
+    const TESTI = {
+      it: {
+        htmlLang: "it",
+        pageTitle: "Informativa sulla Privacy — tIG+",
+        body: `
+          <h1>Informativa sulla Privacy — tIG+</h1>
+          <div class="meta">
+            <strong>Applicazione:</strong> tIG+ (Traduttore Italiano ↔ Zenéize, Dizionario, Coniugatore, Regole e Stanza Lettura)<br>
+            <strong>Titolare del trattamento:</strong> ${TITOLARE}<br>
+            <strong>Email di contatto:</strong> <a href="mailto:${EMAIL_CONTATTO}">${EMAIL_CONTATTO}</a><br>
+            <strong>Ultimo aggiornamento:</strong> ${DATA_AGGIORNAMENTO}
+          </div>
+          <p>La presente Informativa sulla Privacy descrive come vengono trattati i dati personali degli utenti che utilizzano l'applicazione mobile e web <strong>tIG+</strong>, in conformità al Regolamento (UE) 2016/679 (<strong>GDPR</strong>) e alla normativa italiana vigente.</p>
+
+          <h2>1. Titolare del trattamento e contatti</h2>
+          <p>Il Titolare del trattamento dei dati è <strong>${TITOLARE}</strong>, contattabile in qualsiasi momento all'indirizzo email <a href="mailto:${EMAIL_CONTATTO}">${EMAIL_CONTATTO}</a>.</p>
+
+          <h2>2. Destinatari del servizio (Età minima 18+)</h2>
+          <p><strong>tIG+</strong> è destinata a un pubblico adulto (<strong>18 anni o più</strong>) e non è rivolta a minori di 18 anni. L'accesso ai servizi di traduzione basati su intelligenza artificiale avviene nel rispetto dei termini previsti per l'uso nello Spazio Economico Europeo.</p>
+
+          <h2>3. Tipologie di dati trattati, finalità e modalità</h2>
+          <p><strong>tIG+</strong> non contiene pubblicità, non utilizza sistemi di tracciamento commerciale o profilazione e non vende alcun dato a terzi. I dati trattati si limitano a quanto strettamente necessario al funzionamento dell'app:</p>
+
+          <h3>A) Uso pubblico (Traduttore, Dizionario, Coniugatore, Regole, Salvate)</h3>
+          <ul>
+            <li><strong>Testi inseriti per la traduzione o la ricerca:</strong> quando utilizzi il traduttore, il testo inserito viene inviato tramite connessione cifrata (HTTPS) al server dell'app e successivamente alle API di intelligenza artificiale (<strong>Google Gemini API — piano a pagamento</strong>) esclusivamente per generare la traduzione richiesta. Il server di <strong>tIG+</strong> non registra né conserva nei log le frasi inserite dagli utenti. Nell'ambito del servizio a pagamento di Google Gemini API, i testi inviati non vengono utilizzati da Google per addestrare o migliorare i propri modelli.</li>
+            <li><strong>Dettatura vocale (Microfono):</strong> se attivi il microfono nella schermata del traduttore per dettare una frase in italiano, il riconoscimento vocale è gestito dal servizio di sistema del tuo dispositivo (es. servizi vocali Google su Android o del browser). <strong>tIG+</strong> non registra né salva file audio provenienti dalla dettatura.</li>
+            <li><strong>Cronologia e Preferiti locali:</strong> le traduzioni salvate nella scheda <em>"Salvate"</em> e le preferenze dell'app restano memorizzate <strong>esclusivamente nella memoria locale del tuo dispositivo</strong> e non vengono inviate a nessun server. Puoi cancellarle in qualsiasi momento dall'app o disinstallando l'applicazione.</li>
+            <li><strong>Valutazioni delle traduzioni (voti da 1 a 10):</strong> se scegli facoltativamente di votare una traduzione, vengono salvati sul database (<strong>Supabase</strong>) il testo originale, la traduzione proposta e il voto numerico, <strong>in forma anonima</strong> (senza alcun collegamento a nome, email, account o indirizzo IP), al solo scopo di migliorare la qualità delle traduzioni ed evitare la ripetizione di traduzioni errate.</li>
+            <li><strong>Sicurezza tecnica e protezione anti-abuso (Indirizzo IP):</strong> per prevenire utilizzi automatizzati e copiature massive del servizio (rate limiting), l'indirizzo IP della richiesta viene mantenuto esclusivamente in modo temporaneo nella memoria volatile (RAM) del server per un massimo di 60 minuti, senza essere salvato su disco o database.</li>
+          </ul>
+          <div class="avviso"><strong>Avvertenza importante:</strong> evita di inserire dati personali, sensibili, sanitari o riservati (tuoi o di altre persone) nei campi di testo del traduttore, soprattutto nel caso in cui tu decida di inviare una valutazione della traduzione.</div>
+
+          <h3>B) Sezione Riservata (Collaboratori Lettori e Amministratori)</h3>
+          <p>L'app <strong>non consente la registrazione autonoma di account</strong> da parte del pubblico. Gli account riservati (<em>Lettori</em> e <em>Amministratori</em>) vengono creati esclusivamente su invito e accordo diretto con i gestori del progetto per contribuire alla raccolta vocale e al miglioramento linguistico.</p>
+          <ul>
+            <li><strong>Dati dell'account:</strong> nome, cognome, nome utente (nel formato <code>cognome.nome</code>), sesso dichiarato (<code>xx</code>/<code>xy</code> ai soli fini della classificazione delle voci nel dataset audio), ruolo e password (memorizzata esclusivamente in forma cifrata tramite algoritmo crittografico <code>PBKDF2-HMAC-SHA256</code>, illeggibile anche agli amministratori).</li>
+            <li><strong>Registrazioni vocali (Stanza Lettura):</strong> i file audio registrati volontariamente dai Lettori (<code>.m4a</code> / <code>.webm</code>) vengono archiviati in un archivio privato su <strong>Supabase Storage</strong> associati a nome utente, sesso, numero progressivo e identificativo della frase letta, per finalità di documentazione, tutela e studio della pronuncia genovese.</li>
+          </ul>
+
+          <h2>4. Basi giuridiche del trattamento</h2>
+          <ul>
+            <li><strong>Esecuzione del servizio richiesto</strong> (art. 6, par. 1, lett. b GDPR): traduzione, ricerca nel dizionario, coniugazione dei verbi.</li>
+            <li><strong>Legittimo interesse del Titolare</strong> (art. 6, par. 1, lett. f GDPR): sicurezza tecnica contro abusi (rate limiting in RAM) e miglioramento qualitativo del traduttore tramite voti anonimi.</li>
+            <li><strong>Consenso / partecipazione volontaria dell'interessato</strong> (art. 6, par. 1, lett. a GDPR): partecipazione dei Lettori autorizzati alla Stanza Lettura vocale.</li>
+          </ul>
+
+          <h2>5. Fornitori di servizi e trasferimento dati</h2>
+          <p>Per l'erogazione tecnica del servizio, <strong>tIG+</strong> si avvale dei seguenti fornitori infrastrutturali:</p>
+          <ul>
+            <li><strong>Render Services, Inc.</strong> — hosting del server applicativo API.</li>
+            <li><strong>Google LLC (Google Gemini API — Paid Services)</strong> — elaborazione automatica delle traduzioni e delle coniugazioni non presenti negli archivi locali.</li>
+            <li><strong>Supabase, Inc.</strong> — database e archivio privato protetto per voti anonimi, regole linguistiche, account riservati e registrazioni vocali dei Lettori.</li>
+          </ul>
+          <p>Alcuni di questi fornitori possono trattare dati tecnici anche al di fuori dello Spazio Economico Europeo sulla base di garanzie adeguate previste dal GDPR (quali Clausole Contrattuali Standard o decisioni di adeguatezza applicabili).</p>
+
+          <h2>6. Periodo di conservazione dei dati</h2>
+          <ul>
+            <li><strong>Frasi inviate al traduttore:</strong> non conservate sul server di <strong>tIG+</strong> (elaborazione istantanea).</li>
+            <li><strong>Indirizzi IP per protezione anti-abuso:</strong> massimo 60 minuti nella sola memoria volatile (RAM).</li>
+            <li><strong>Cronologia e preferiti sul dispositivo:</strong> fino alla cancellazione da parte dell'utente o disinstallazione dell'app.</li>
+            <li><strong>Valutazioni anonime:</strong> conservate per il tempo necessario al miglioramento e alla correzione del traduttore.</li>
+            <li><strong>Account riservati e registrazioni vocali:</strong> conservati fino a richiesta di cancellazione dell'interessato o chiusura del progetto.</li>
+          </ul>
+
+          <h2>7. Link a siti e servizi esterni</h2>
+          <p>La scheda <em>"Info"</em> e la scheda <em>"Regole"</em> contengono collegamenti a siti esterni (ad esempio portali culturali sul genovese, pagine social o piattaforma Ko-fi per il supporto volontario). Tali siti aprono il browser esterno del dispositivo e applicano le proprie informative sulla privacy, sulle quali il Titolare di <strong>tIG+</strong> non ha controllo.</p>
+
+          <h2>8. Diritti dell'utente e richiesta di cancellazione account/dati</h2>
+          <p>In conformità agli articoli 15–22 del GDPR, puoi esercitare in qualsiasi momento i diritti di accesso, rettifica, cancellazione, limitazione, opposizione al trattamento e revoca del consenso (per le registrazioni vocali volontarie), nonché proporre reclamo al <strong>Garante per la protezione dei dati personali</strong> (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">www.garanteprivacy.it</a>).</p>
+          <p><strong>Cancellazione account Lettori/Admin e file audio:</strong> chi dispone di un account riservato può richiederne in qualsiasi momento la disattivazione e la cancellazione definitiva, insieme a tutte le eventuali registrazioni vocali associate, scrivendo all'indirizzo <a href="mailto:${EMAIL_CONTATTO}">${EMAIL_CONTATTO}</a> con oggetto <code>Richiesta cancellazione account/dati tIG+</code> e indicando il proprio nome utente (<code>cognome.nome</code>). Le richieste vengono evase nel più breve tempo possibile e comunque entro 30 giorni.</p>
+        `
+      },
+
+      lij: {
+        htmlLang: "lij",
+        pageTitle: "Informatîva in sciâ Segretéssa (Privacy) — tIG+",
+        body: `
+          <h1>Informatîva in sciâ Segretéssa (Privacy) — tIG+</h1>
+          <div class="meta">
+            <strong>Aplicaçión:</strong> tIG+ (Tradutô Italiàn ↔ Zenéize, Vocabolâio, Coniugaçión di vèrbi, Régole e Stànsa de Letûa)<br>
+            <strong>Titolâ do trataménto:</strong> ${TITOLARE}<br>
+            <strong>Contàtto email:</strong> <a href="mailto:${EMAIL_CONTATTO}">${EMAIL_CONTATTO}</a><br>
+            <strong>Ùrtimo agiornaménto:</strong> ${DATA_AGGIORNAMENTO}
+          </div>
+          <p>Quésta Informatîva in sciâ Segretéssa a spiêga cómme vénan tratæ i dâti personâli di uténti che dêuvian l'aplicaçión pe teléfono e Ræ <strong>tIG+</strong>, segóndo o Regolaménto (UE) 2016/679 (<strong>GDPR</strong>) e a lézze italiànn-a ch'a l'é in vigô.</p>
+
+          <h2>1. Titolâ do trataménto e contàtti</h2>
+          <p>O Titolâ do trataménto di dâti o l'é <strong>${TITOLARE}</strong>, e se ghe peu scrîve in ògni moménto a l'indirìsso email <a href="mailto:${EMAIL_CONTATTO}">${EMAIL_CONTATTO}</a>.</p>
+
+          <h2>2. A chi o l'é rivòlto o servìçio (Etæ mìnima 18+)</h2>
+          <p><strong>tIG+</strong> a l'é pensâ pe persónn-e grànde (<strong>18 ànni ò de ciù</strong>) e a no l'é rivòlta a figgeu sotta i 18 ànni. L'ûzo di servìççi de traduçión bazæ in sce l'inteligénsa artifiçiâle o ségue e régole stabilîe pe-o Spàçio Econòmico Eoropêo.</p>
+
+          <h2>3. Quæ dâti són tratæ, scöpo e mòddo</h2>
+          <p><strong>tIG+</strong> a no gh'à publicitæ, a no dêuvia scistêmi de contròllo comerciâle e a no vénde nisciùn dâto a âtri. I dâti tratæ són sôlo quélli necesâi pe fâ fonçionâ l'aplicaçión:</p>
+
+          <h3>A) Ûzo pùblico (Tradutô, Vocabolâio, Vèrbi, Régole, Salvæ)</h3>
+          <ul>
+            <li><strong>Tèsti scrîti pe tradûe ò çercâ:</strong> quànde ti dêuvii o tradutô, o tèsto scrîto o vén mandòu con conesción cifrâ (HTTPS) a-o server de l'aplicaçión e pöi a-e API de inteligénsa artifiçiâle (<strong>Google Gemini API — servìçio a pagaménto</strong>) sôlo pe fâ a traduçión domandâ. O server de <strong>tIG+</strong> o no scrîve e o no consèrva inti regìstri e frâze mandæ da-i uténti. Into servìçio a pagaménto de Google Gemini API, i tèsti mandæ no són dêuviæ da Google pe amegioâ ò adestrâ i seu modélli.</li>
+            <li><strong>Detatûa co-a vôxe (Micròfono):</strong> se ti açéndi o micròfono into tradutô pe detâ 'na frâze in italiàn, o riconosciménto da vôxe o l'é gestîo da-o servìçio do teu teléfono ò browser. <strong>tIG+</strong> a no regìstra e a no sàrva nisciùn file àodio da detatûa.</li>
+            <li><strong>Stöia e Preferîi in sciô teléfono:</strong> e traduçioìn salvæ inta schêda <em>"Salvate"</em> e e preferénse arèstan <strong>sôlo inta memöia do teu dispoxitîvo</strong> e no vénan mandæ a nisciùn server. Ti pêu scancelâle quànde ti veu da drénto l'aplicaçión ò levàndo l'aplicaçión da-o teléfono.</li>
+            <li><strong>Valutaçioìn de traduçioìn (vôti da 1 a 10):</strong> se ti çèrni de dâ 'n vôto a 'na traduçión, vénan salvæ into database (<strong>Supabase</strong>) o tèsto òriginâle, a traduçión propòsta e o nùmero do vôto, <strong>in fórma anònima</strong> (sénsa nómme, email, account ò indirìsso IP), sôlo pe amegioâ a qualitæ de traduçioìn e inpedî che tórnan fêua traduçioìn sbaliæ.</li>
+            <li><strong>Seguéssa técnica e proteçión cóntra i abûxi (Indirìsso IP):</strong> pe inpedî ûxi outomatizæ e còpie masìsse do servìçio (rate limiting), l'indirìsso IP da domanda o l'arèsta tenporaneaménte sôlo inta memöia volàtile (RAM) do server a-o màscimo pe 60 menûti, sénsa êse scrîto in sciô dìsco ò into database.</li>
+          </ul>
+          <div class="avviso"><strong>Avertiménto inportànte:</strong> evîta de métte dâti personâli, delicæ, de salûte ò riservæ (teu ò d'âtre persónn-e) into tradutô, mascimaménte se ti ti decìddi pöi de mandâ 'na valutaçión da traduçión.</div>
+
+          <h3>B) Seçión Riservâ (Letoî colaboratoî e Aministratoî)</h3>
+          <p>L'aplicaçión <strong>a no consénte a-o pùblico de registrâse da sôli</strong>. I account riservæ (<em>Letoî</em> e <em>Aministratoî</em>) són creæ sôlo in sce invîto e acòrdio dirètto co-i gestoî do progètto pe agiutâ a racòlta da vôxe e o travàggio in sciâ léngoa.</p>
+          <ul>
+            <li><strong>Dâti de l'account:</strong> nómme, cognómme, nómme uténte (into formâto <code>cognome.nome</code>), sèsso diciaròu (<code>xx</code>/<code>xy</code> sôlo pe clasificâ e vôxe inte l'archìvio àodio), ròllo e paròlla segétta (conservâ sôlo in fórma cifrâ co-o scistêma crittogràfico <code>PBKDF2-HMAC-SHA256</code>, ch'o no se peu lêze manco da-i aministratoî).</li>
+            <li><strong>Registraçioìn de vôxe (Stànsa de Letûa):</strong> i file àodio registræ con consénso da-i Letoî (<code>.m4a</code> / <code>.webm</code>) són conservæ inte 'n archìvio privòu in sce <strong>Supabase Storage</strong> ligæ a nómme uténte, sèsso, nùmero progresîvo e còdice da frâze lêtia, pe documentâ, tutelâ e studiâ a pronónçia zenéize.</li>
+          </ul>
+
+          <h2>4. Bâze giurìdiche do trataménto</h2>
+          <ul>
+            <li><strong>Ezecuçión do servìçio domandòu</strong> (art. 6, par. 1, lét. b GDPR): traduçión, riçèrca into vocabolâio, coniugaçión di vèrbi.</li>
+            <li><strong>Interèsse legìtimo do Titolâ</strong> (art. 6, par. 1, lét. f GDPR): seguéssa técnica cóntra i abûxi (rate limiting in RAM) e amegioaménto do tradutô co-i vôti anònimi.</li>
+            <li><strong>Consénso / parteçipaçión volontâia</strong> (art. 6, par. 1, lét. a GDPR): parteçipaçión di Letoî outorizæ inta Stànsa de Letûa co-a vôxe.</li>
+          </ul>
+
+          <h2>5. Fornitoî de servìççi e trasferiménto di dâti</h2>
+          <p>Pe fâ anâ bén o servìçio, <strong>tIG+</strong> a s'apöggia a sti fornitoî chì:</p>
+          <ul>
+            <li><strong>Render Services, Inc.</strong> — hosting do server de l'aplicaçión API.</li>
+            <li><strong>Google LLC (Google Gemini API — Paid Services)</strong> — elaboraçión outomàtica de traduçioìn e coniugaçioìn che màncan inti archìvi locâli.</li>
+            <li><strong>Supabase, Inc.</strong> — database e archìvio privòu protètto pe vôti anònimi, régole da léngoa, account riservæ e registraçioìn de vôxe di Letoî.</li>
+          </ul>
+          <p>Quarchedùn de sti fornitoî chì o peu tratâ dâti técnici fêua da-o Spàçio Econòmico Eoropêo ascì, in bâze a garanzîe adegoæ prevìste da-o GDPR.</p>
+
+          <h2>6. Quànto ténpo són conservæ i dâti</h2>
+          <ul>
+            <li><strong>Frâze mandæ a-o tradutô:</strong> no són conservæ in sciô server de <strong>tIG+</strong> (elaboraçión sùbita).</li>
+            <li><strong>Indirìssi IP pe proteçión cóntra i abûxi:</strong> a-o màscimo 60 menûti sôlo inta memöia volàtile (RAM).</li>
+            <li><strong>Stöia e preferîi in sciô teléfono:</strong> fìn quànde l'uténte o no i scancèlla ò o no l'elimìna l'aplicaçión.</li>
+            <li><strong>Valutaçioìn anònime:</strong> conservæ pe-o ténpo ch'o sèrve a amegioâ e corêze o tradutô.</li>
+            <li><strong>Account riservæ e registraçioìn de vôxe:</strong> conservæ fìn a quànde l'interesòu o no domànda de scancelâli ò o progètto o no séra.</li>
+          </ul>
+
+          <h2>7. Colegaménti a scîti e servìççi estèrni</h2>
+          <p>A schêda <em>"Info"</em> e a schêda <em>"Regole"</em> gh'àn colegaménti a scîti estèrni (prezénpio portâli colturâli in sciô zenéize, pàgine social ò Ko-fi pe-o sostégno volontâio). Sti scîti chi àrvan o browser estèrno do teu dispoxitîvo e àplican e seu informatîve in sciâ segretéssa, in scê quæ o Titolâ de <strong>tIG+</strong> o no gh'à contròllo.</p>
+
+          <h2>8. Dirìtti de l'uténte e domànda de cancelaçión</h2>
+          <p>Segóndo i artìcoli 15–22 do GDPR, ti ti pêu in ògni moménto domandâ l'acèsso, a corêta, a cancelaçión, a limitaçión, l'opoxiçión a-o trataménto e levâ o consénso (pe-e registraçioìn de vôxe volontâie), e anche prezentâ reclàmmo a-o <strong>Garante per la protezione dei dati personali</strong> (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">www.garanteprivacy.it</a>).</p>
+          <p><strong>Cancelaçión account Letoî/Admin e file àodio:</strong> chi o gh'à 'n account riservòu o peu domandâ in ògni moménto che l'account e tùtti i file àodio ligæ ségian scancelæ pe senpre, scrivéndo a <a href="mailto:${EMAIL_CONTATTO}">${EMAIL_CONTATTO}</a> co-în ogètto <code>Richiesta cancellazione account/dati tIG+</code> e indicàndo o pròpio nómme uténte (<code>cognome.nome</code>). E domànde són evâze o ciù fîto poscìbile e in ògni câxo drénto 30 giórni.</p>
+        `
+      },
+
+      fr: {
+        htmlLang: "fr",
+        pageTitle: "Politique de confidentialité — tIG+",
+        body: `
+          <h1>Politique de confidentialité — tIG+</h1>
+          <div class="meta">
+            <strong>Application :</strong> tIG+ (Traducteur Italien ↔ Génois, Dictionnaire, Conjugueur, Règles et Salle de lecture)<br>
+            <strong>Responsable du traitement :</strong> ${TITOLARE}<br>
+            <strong>Email de contact :</strong> <a href="mailto:${EMAIL_CONTATTO}">${EMAIL_CONTATTO}</a><br>
+            <strong>Dernière mise à jour :</strong> ${DATA_AGGIORNAMENTO}
+          </div>
+          <p>La présente Politique de confidentialité décrit la manière dont sont traitées les données personnelles des utilisateurs de l'application mobile et web <strong>tIG+</strong>, conformément au Règlement (UE) 2016/679 (<strong>RGPD</strong>) et à la législation italienne applicable.</p>
+
+          <h2>1. Responsable du traitement et contact</h2>
+          <p>Le Responsable du traitement des données est <strong>${TITOLARE}</strong>, joignable à tout moment à l'adresse <a href="mailto:${EMAIL_CONTATTO}">${EMAIL_CONTATTO}</a>.</p>
+
+          <h2>2. Public concerné (18 ans et plus)</h2>
+          <p><strong>tIG+</strong> s'adresse à un public adulte (<strong>18 ans ou plus</strong>) et n'est pas destinée aux mineurs de moins de 18 ans. L'utilisation des services de traduction par intelligence artificielle respecte les conditions applicables dans l'Espace économique européen.</p>
+
+          <h2>3. Données traitées, finalités et modalités</h2>
+          <p><strong>tIG+</strong> ne contient aucune publicité, n'utilise aucun outil de suivi commercial ou de profilage et ne vend aucune donnée à des tiers. Les données traitées se limitent au strict nécessaire pour faire fonctionner l'application :</p>
+
+          <h3>A) Utilisation publique (Traducteur, Dictionnaire, Conjugueur, Règles, Enregistrées)</h3>
+          <ul>
+            <li><strong>Textes saisis pour la traduction ou la recherche :</strong> lorsque vous utilisez le traducteur, votre texte est transmis via une connexion chiffrée (HTTPS) au serveur de l'application puis aux API d'intelligence artificielle (<strong>Google Gemini API — service payant</strong>) uniquement pour produire la traduction demandée. Le serveur de <strong>tIG+</strong> n'enregistre ni ne conserve dans ses journaux les phrases saisies par les utilisateurs. Dans le cadre de l'offre payante Google Gemini API, les textes envoyés ne sont pas utilisés par Google pour entraîner ou améliorer ses modèles.</li>
+            <li><strong>Dictée vocale (Microphone) :</strong> si vous activez le micro pour dicter une phrase en italien, la reconnaissance vocale est gérée par le service système de votre appareil (Google ou navigateur). <strong>tIG+</strong> n'enregistre ni ne stocke aucun fichier audio issu de la dictée.</li>
+            <li><strong>Historique et Favoris locaux :</strong> les traductions enregistrées dans l'onglet <em>« Salvate »</em> et vos préférences restent stockées <strong>exclusivement dans la mémoire locale de votre appareil</strong> et ne sont envoyées à aucun serveur. Vous pouvez les supprimer à tout moment depuis l'application ou en la désinstallant.</li>
+            <li><strong>Évaluations des traductions (notes de 1 à 10) :</strong> si vous choisissez volontairement de noter une traduction, le texte original, la traduction proposée et la note sont enregistrés dans la base de données (<strong>Supabase</strong>) <strong>de manière anonyme</strong> (sans lien avec un nom, un email, un compte ou une adresse IP), uniquement pour améliorer la qualité des traductions et éviter les erreurs répétées.</li>
+            <li><strong>Sécurité technique et protection anti-abus (Adresse IP) :</strong> afin d'éviter les usages automatisés et l'extraction massive du service (rate limiting), l'adresse IP de la requête est conservée temporairement uniquement en mémoire vive (RAM) du serveur pendant 60 minutes maximum, sans jamais être écrite sur disque ou en base de données.</li>
+          </ul>
+          <div class="avviso"><strong>Avertissement important :</strong> évitez de saisir des données personnelles, sensibles, médicales ou confidentielles (vous concernant ou concernant des tiers) dans le traducteur, en particulier si vous décidez d'envoyer une évaluation.</div>
+
+          <h3>B) Espace Réservé (Collaborateurs Lecteurs et Administrateurs)</h3>
+          <p>L'application <strong>ne permet pas la création autonome de compte</strong> par le public. Les comptes réservés (<em>Lecteurs</em> et <em>Administrateurs</em>) sont créés uniquement sur invitation et accord direct avec les responsables du projet afin de contribuer à la collecte vocale et à l'enrichissement linguistique.</p>
+          <ul>
+            <li><strong>Données du compte :</strong> prénom, nom, nom d'utilisateur (au format <code>nom.prenom</code>), sexe déclaré (<code>xx</code>/<code>xy</code> uniquement pour classer les voix dans le jeu de données audio), rôle et mot de passe (stocké exclusivement sous forme chiffrée via l'algorithme <code>PBKDF2-HMAC-SHA256</code>, illisible même pour les administrateurs).</li>
+            <li><strong>Enregistrements vocaux (Salle de lecture) :</strong> les fichiers audio enregistrés volontairement par les Lecteurs (<code>.m4a</code> / <code>.webm</code>) sont stockés dans un espace privé sur <strong>Supabase Storage</strong> associés au nom d'utilisateur, au sexe, au numéro séquentiel et à l'identifiant de la phrase lue, à des fins de documentation, de préservation et d'étude de la prononciation génoise.</li>
+          </ul>
+
+          <h2>4. Bases légales du traitement</h2>
+          <ul>
+            <li><strong>Exécution du service demandé</strong> (art. 6, par. 1, let. b RGPD) : traduction, recherche dans le dictionnaire, conjugaison des verbes.</li>
+            <li><strong>Intérêt légitime du Responsable</strong> (art. 6, par. 1, let. f RGPD) : sécurité technique contre les abus (rate limiting en RAM) et amélioration du traducteur via les notes anonymes.</li>
+            <li><strong>Consentement / participation volontaire</strong> (art. 6, par. 1, let. a RGPD) : participation des Lecteurs autorisés à la Salle de lecture vocale.</li>
+          </ul>
+
+          <h2>5. Prestataires techniques et transferts de données</h2>
+          <p>Pour le fonctionnement technique du service, <strong>tIG+</strong> s'appuie sur les prestataires suivants :</p>
+          <ul>
+            <li><strong>Render Services, Inc.</strong> — hébergement du serveur API.</li>
+            <li><strong>Google LLC (Google Gemini API — Paid Services)</strong> — traitement automatique des traductions et des conjugaisons absentes des bases locales.</li>
+            <li><strong>Supabase, Inc.</strong> — base de données et stockage privé protégé pour les notes anonymes, règles linguistiques, comptes réservés et enregistrements vocaux des Lecteurs.</li>
+          </ul>
+          <p>Certains de ces prestataires peuvent traiter des données techniques hors de l'Espace économique européen sur la base de garanties appropriées prévues par le RGPD (Clauses Contractuelles Types ou décisions d'adéquation applicables).</p>
+
+          <h2>6. Durée de conservation des données</h2>
+          <ul>
+            <li><strong>Phrases envoyées au traducteur :</strong> non conservées sur le serveur de <strong>tIG+</strong> (traitement instantané).</li>
+            <li><strong>Adresses IP pour la protection anti-abus :</strong> 60 minutes maximum en mémoire vive (RAM) uniquement.</li>
+            <li><strong>Historique et favoris sur l'appareil :</strong> jusqu'à leur suppression par l'utilisateur ou la désinstallation de l'application.</li>
+            <li><strong>Évaluations anonymes :</strong> conservées le temps nécessaire à l'amélioration du traducteur.</li>
+            <li><strong>Comptes réservés et enregistrements vocaux :</strong> conservés jusqu'à la demande de suppression de la personne concernée ou la clôture du projet.</li>
+          </ul>
+
+          <h2>7. Liens vers des sites et services externes</h2>
+          <p>Les onglets <em>« Info »</em> et <em>« Regole »</em> contiennent des liens vers des sites externes (portails culturels sur le génois, réseaux sociaux ou Ko-fi pour le soutien volontaire). Ces liens ouvrent le navigateur externe de votre appareil et sont soumis à leurs propres politiques de confidentialité.</p>
+
+          <h2>8. Droits des utilisateurs et demande de suppression</h2>
+          <p>Conformément aux articles 15 à 22 du RGPD, vous disposez des droits d'accès, de rectification, d'effacement, de limitation, d'opposition et de retrait de votre consentement (pour les enregistrements vocaux volontaires), ainsi que du droit d'introduire une réclamation auprès du <strong>Garante per la protezione dei dati personali</strong> (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">www.garanteprivacy.it</a>) ou de votre autorité nationale compétente.</p>
+          <p><strong>Suppression des comptes Lecteurs/Admin et des fichiers audio :</strong> tout titulaire d'un compte réservé peut demander à tout moment sa désactivation et la suppression définitive de ses données et enregistrements vocaux en écrivant à <a href="mailto:${EMAIL_CONTATTO}">${EMAIL_CONTATTO}</a> avec pour objet <code>Richiesta cancellazione account/dati tIG+</code> en précisant son nom d'utilisateur (<code>nom.prenom</code>). Les demandes sont traitées dans les meilleurs délais et au plus tard sous 30 jours.</p>
+        `
+      },
+
+      es: {
+        htmlLang: "es",
+        pageTitle: "Política de Privacidad — tIG+",
+        body: `
+          <h1>Política de Privacidad — tIG+</h1>
+          <div class="meta">
+            <strong>Aplicación:</strong> tIG+ (Traductor Italiano ↔ Genovés, Diccionario, Conjugador, Reglas y Sala de Lectura)<br>
+            <strong>Responsable del tratamiento:</strong> ${TITOLARE}<br>
+            <strong>Correo de contacto:</strong> <a href="mailto:${EMAIL_CONTATTO}">${EMAIL_CONTATTO}</a><br>
+            <strong>Última actualización:</strong> ${DATA_AGGIORNAMENTO}
+          </div>
+          <p>La presente Política de Privacidad describe cómo se tratan los datos personales de los usuarios que utilizan la aplicación móvil y web <strong>tIG+</strong>, de conformidad con el Reglamento (UE) 2016/679 (<strong>RGPD</strong>) y la normativa italiana aplicable.</p>
+
+          <h2>1. Responsable del tratamiento y contacto</h2>
+          <p>El Responsable del tratamiento de los datos es <strong>${TITOLARE}</strong>, con quien puedes contactar en cualquier momento en la dirección <a href="mailto:${EMAIL_CONTATTO}">${EMAIL_CONTATTO}</a>.</p>
+
+          <h2>2. Destinatarios del servicio (Edad mínima 18+)</h2>
+          <p><strong>tIG+</strong> está dirigida a un público adulto (<strong>18 años o más</strong>) y no está destinada a menores de 18 años. El acceso a los servicios de traducción mediante inteligencia artificial se realiza conforme a las condiciones aplicables en el Espacio Económico Europeo.</p>
+
+          <h2>3. Datos tratados, finalidades y modalidades</h2>
+          <p><strong>tIG+</strong> no incluye publicidad, no utiliza sistemas de seguimiento comercial o elaboración de perfiles y no vende ningún dato a terceros. Los datos tratados se limitan a lo estrictamente necesario para el funcionamiento de la aplicación:</p>
+
+          <h3>A) Uso público (Traductor, Diccionario, Conjugador, Reglas, Guardadas)</h3>
+          <ul>
+            <li><strong>Textos introducidos para traducir o buscar:</strong> al usar el traductor, el texto introducido se envía mediante conexión cifrada (HTTPS) al servidor de la aplicación y posteriormente a las API de inteligencia artificial (<strong>Google Gemini API — servicio de pago</strong>) únicamente para generar la traducción solicitada. El servidor de <strong>tIG+</strong> no registra ni guarda en sus logs las frases enviadas por los usuarios. En el plan de pago de Google Gemini API, Google no utiliza los textos enviados para entrenar ni mejorar sus modelos.</li>
+            <li><strong>Dictado por voz (Micrófono):</strong> si activas el micrófono para dictar una frase en italiano, el reconocimiento de voz lo gestiona el servicio del sistema de tu dispositivo (servicios de voz de Google en Android o del navegador). <strong>tIG+</strong> no graba ni almacena archivos de audio del dictado.</li>
+            <li><strong>Historial y Favoritos locales:</strong> las traducciones guardadas en la pestaña <em>«Salvate»</em> y las preferencias de la aplicación permanecen almacenadas <strong>exclusivamente en la memoria local de tu dispositivo</strong> y no se envían a ningún servidor. Puedes borrarlas en cualquier momento desde la app o desinstalándola.</li>
+            <li><strong>Valoraciones de traducciones (puntuaciones de 1 a 10):</strong> si decides puntuar una traducción de forma voluntaria, se guardan en la base de datos (<strong>Supabase</strong>) el texto original, la traducción propuesta y la puntuación numérica <strong>de forma anónima</strong> (sin vinculación a nombre, correo, cuenta o dirección IP), con el único fin de mejorar la calidad de las traducciones y evitar repetir errores.</li>
+            <li><strong>Seguridad técnica y protección contra abusos (Dirección IP):</strong> para evitar usos automatizados y copias masivas del servicio (rate limiting), la dirección IP de la solicitud se mantiene temporalmente solo en la memoria volátil (RAM) del servidor durante un máximo de 60 minutos, sin guardarse en disco ni en bases de datos.</li>
+          </ul>
+          <div class="avviso"><strong>Advertencia importante:</strong> evita introducir datos personales, sensibles, de salud o confidenciales (tuyos o de otras personas) en los campos de texto del traductor, especialmente si decides enviar una valoración.</div>
+
+          <h3>B) Sección Reservada (Colaboradores Lectores y Administradores)</h3>
+          <p>La aplicación <strong>no permite el registro autónomo de cuentas</strong> por parte del público. Las cuentas reservadas (<em>Lectores</em> y <em>Administradores</em>) se crean únicamente mediante invitación y acuerdo directo con los gestores del proyecto para colaborar en la recopilación de voz y el desarrollo lingüístico.</p>
+          <ul>
+            <li><strong>Datos de la cuenta:</strong> nombre, apellidos, nombre de usuario (en formato <code>apellido.nombre</code>), sexo declarado (<code>xx</code>/<code>xy</code> únicamente para clasificar las voces en el conjunto de datos de audio), rol y contraseña (almacenada exclusivamente cifrada mediante el algoritmo criptográfico <code>PBKDF2-HMAC-SHA256</code>, ilegible incluso para los administradores).</li>
+            <li><strong>Grabaciones de voz (Sala de Lectura):</strong> los archivos de audio grabados voluntariamente por los Lectores (<code>.m4a</code> / <code>.webm</code>) se guardan en un repositorio privado en <strong>Supabase Storage</strong> asociados al nombre de usuario, sexo, número secuencial e identificador de la frase leída, con fines de documentación, preservación y estudio de la pronunciación genovesa.</li>
+          </ul>
+
+          <h2>4. Bases jurídicas del tratamiento</h2>
+          <ul>
+            <li><strong>Ejecución del servicio solicitado</strong> (art. 6.1.b RGPD): traducción, búsqueda en el diccionario, conjugación de verbos.</li>
+            <li><strong>Interés legítimo del Responsable</strong> (art. 6.1.f RGPD): seguridad técnica frente a abusos (rate limiting en RAM) y mejora de calidad mediante valoraciones anónimas.</li>
+            <li><strong>Consentimiento / participación voluntaria</strong> (art. 6.1.a RGPD): participación de los Lectores autorizados en la Sala de Lectura de voz.</li>
+          </ul>
+
+          <h2>5. Proveedores de servicios y transferencias de datos</h2>
+          <p>Para la prestación técnica del servicio, <strong>tIG+</strong> utiliza los siguientes proveedores:</p>
+          <ul>
+            <li><strong>Render Services, Inc.</strong> — alojamiento del servidor API.</li>
+            <li><strong>Google LLC (Google Gemini API — Paid Services)</strong> — procesamiento automático de traducciones y conjugaciones no incluidas en las bases locales.</li>
+            <li><strong>Supabase, Inc.</strong> — base de datos y almacenamiento privado protegido para valoraciones anónimas, reglas lingüísticas, cuentas reservadas y grabaciones de voz de los Lectores.</li>
+          </ul>
+          <p>Algunos de estos proveedores pueden tratar datos técnicos fuera del Espacio Económico Europeo amparados en las garantías adecuadas previstas por el RGPD (Cláusulas Contractuales Tipo o decisiones de adecuación aplicables).</p>
+
+          <h2>6. Plazo de conservación de los datos</h2>
+          <ul>
+            <li><strong>Frases enviadas al traductor:</strong> no se conservan en el servidor de <strong>tIG+</strong> (procesamiento instantáneo).</li>
+            <li><strong>Direcciones IP para protección contra abusos:</strong> máximo 60 minutos únicamente en memoria volátil (RAM).</li>
+            <li><strong>Historial y favoritos en el dispositivo:</strong> hasta que el usuario los borre o desinstale la aplicación.</li>
+            <li><strong>Valoraciones anónimas:</strong> conservadas durante el tiempo necesario para mejorar y corregir el traductor.</li>
+            <li><strong>Cuentas reservadas y grabaciones de voz:</strong> conservadas hasta que la persona interesada solicite su eliminación o finalice el proyecto.</li>
+          </ul>
+
+          <h2>7. Enlaces a sitios y servicios externos</h2>
+          <p>Las pestañas <em>«Info»</em> y <em>«Regole»</em> contienen enlaces a sitios externos (por ejemplo, portales culturales sobre el genovés, redes sociales o la plataforma Ko-fi para apoyo voluntario). Estos sitios abren el navegador externo del dispositivo y aplican sus propias políticas de privacidad.</p>
+
+          <h2>8. Derechos del usuario y solicitud de eliminación</h2>
+          <p>Conforme a los artículos 15 a 22 del RGPD, puedes ejercer en cualquier momento los derechos de acceso, rectificación, supresión, limitación, oposición y retirada del consentimiento (para las grabaciones de voz voluntarias), así como presentar una reclamación ante el <strong>Garante per la protezione dei dati personali</strong> (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">www.garanteprivacy.it</a>) o ante tu autoridad competente.</p>
+          <p><strong>Eliminación de cuentas de Lectores/Admin y archivos de audio:</strong> quien disponga de una cuenta reservada puede solicitar en cualquier momento su desactivación y eliminación definitiva junto con todas sus grabaciones de voz asociadas escribiendo a <a href="mailto:${EMAIL_CONTATTO}">${EMAIL_CONTATTO}</a> con el asunto <code>Richiesta cancellazione account/dati tIG+</code> e indicando su nombre de usuario (<code>apellido.nombre</code>). Las solicitudes se atenderán lo antes posible y, en todo caso, en un plazo máximo de 30 días.</p>
+        `
+      },
+
+      en: {
+        htmlLang: "en",
+        pageTitle: "Privacy Policy — tIG+",
+        body: `
+          <h1>Privacy Policy — tIG+</h1>
+          <div class="meta">
+            <strong>Application:</strong> tIG+ (Italian ↔ Genoese Translator, Dictionary, Verb Conjugator, Grammar Rules & Reading Room)<br>
+            <strong>Data Controller:</strong> ${TITOLARE}<br>
+            <strong>Contact Email:</strong> <a href="mailto:${EMAIL_CONTATTO}">${EMAIL_CONTATTO}</a><br>
+            <strong>Last updated:</strong> ${DATA_AGGIORNAMENTO}
+          </div>
+          <p>This Privacy Policy explains how personal data is processed when you use the mobile and web application <strong>tIG+</strong>, in accordance with Regulation (EU) 2016/679 (<strong>GDPR</strong>) and applicable Italian law.</p>
+
+          <h2>1. Data Controller and Contact</h2>
+          <p>The Data Controller is <strong>${TITOLARE}</strong>, who can be contacted at any time via email at <a href="mailto:${EMAIL_CONTATTO}">${EMAIL_CONTATTO}</a>.</p>
+
+          <h2>2. Intended Audience (18+ Only)</h2>
+          <p><strong>tIG+</strong> is intended for adult users (<strong>aged 18 or older</strong>) and is not directed at minors under 18. Access to AI-powered translation features complies with the terms applicable within the European Economic Area.</p>
+
+          <h2>3. Data Processed, Purposes, and Methods</h2>
+          <p><strong>tIG+</strong> contains no advertising, uses no commercial tracking or profiling, and does not sell any data to third parties. Data processing is strictly limited to what is necessary to operate the app:</p>
+
+          <h3>A) Public Use (Translator, Dictionary, Conjugator, Rules, Saved)</h3>
+          <ul>
+            <li><strong>Texts entered for translation or lookup:</strong> when you use the translator, your text is sent over an encrypted connection (HTTPS) to the app server and then to the AI API (<strong>Google Gemini API — Paid Services</strong>) solely to generate the requested translation. The <strong>tIG+</strong> server does not log or store sentences entered by users. Under Google Gemini API Paid Services terms, submitted prompts and responses are not used by Google to train or improve its models.</li>
+            <li><strong>Voice Dictation (Microphone):</strong> if you enable the microphone to dictate an Italian phrase, speech recognition is handled by your device's operating system or browser speech service. <strong>tIG+</strong> does not record or store audio from dictation.</li>
+            <li><strong>Local History and Favorites:</strong> translations saved in the <em>"Salvate"</em> tab and your app preferences are stored <strong>exclusively in your device's local storage</strong> and are never sent to any server. You can clear them at any time within the app or by uninstalling the app.</li>
+            <li><strong>Translation Ratings (1–10 scores):</strong> if you optionally choose to rate a translation, the original text, suggested translation, and numerical rating are stored in the database (<strong>Supabase</strong>) <strong>in anonymous form</strong> (with no link to any name, email, account, or IP address), solely to improve translation quality and prevent repeating inaccurate translations.</li>
+            <li><strong>Technical Security & Anti-Abuse Protection (IP Address):</strong> to prevent automated scraping and service abuse (rate limiting), the request IP address is held temporarily in volatile server memory (RAM) only for up to 60 minutes, and is never written to disk or databases.</li>
+          </ul>
+          <div class="avviso"><strong>Important notice:</strong> please avoid entering personal, sensitive, health-related, or confidential data (about yourself or others) into the translator fields, especially if you choose to submit a rating.</div>
+
+          <h3>B) Reserved Area (Reader Contributors & Administrators)</h3>
+          <p>The app <strong>does not allow public self-registration</strong>. Reserved accounts (<em>Readers</em> and <em>Administrators</em>) are created strictly by invitation and direct agreement with the project maintainers to contribute voice recordings and linguistic improvements.</p>
+          <ul>
+            <li><strong>Account data:</strong> first name, last name, username (in the format <code>lastname.firstname</code>), declared gender (<code>xx</code>/<code>xy</code> solely for classifying voices in the audio dataset), role, and password (stored exclusively as a cryptographic hash using <code>PBKDF2-HMAC-SHA256</code>, unreadable even to administrators).</li>
+            <li><strong>Voice recordings (Reading Room):</strong> audio files voluntarily recorded by Readers (<code>.m4a</code> / <code>.webm</code>) are stored in a private <strong>Supabase Storage</strong> bucket linked to username, gender, sequence number, and phrase ID, solely for documenting, preserving, and studying Genoese pronunciation.</li>
+          </ul>
+
+          <h2>4. Legal Bases for Processing (GDPR)</h2>
+          <ul>
+            <li><strong>Performance of the requested service</strong> (Art. 6(1)(b) GDPR): translation, dictionary lookup, and verb conjugation.</li>
+            <li><strong>Legitimate interest of the Controller</strong> (Art. 6(1)(f) GDPR): technical security against abuse (in-RAM rate limiting) and quality improvement via anonymous ratings.</li>
+            <li><strong>Consent / voluntary participation</strong> (Art. 6(1)(a) GDPR): participation of authorized Readers in the Reading Room voice collection.</li>
+          </ul>
+
+          <h2>5. Service Providers and Data Transfers</h2>
+          <p>To operate the service, <strong>tIG+</strong> relies on the following infrastructure providers:</p>
+          <ul>
+            <li><strong>Render Services, Inc.</strong> — API server hosting.</li>
+            <li><strong>Google LLC (Google Gemini API — Paid Services)</strong> — automated processing of translations and verb conjugations not found in local datasets.</li>
+            <li><strong>Supabase, Inc.</strong> — database and protected private storage for anonymous ratings, language rules, reserved accounts, and Reader voice recordings.</li>
+          </ul>
+          <p>Some of these providers may process technical data outside the European Economic Area under appropriate GDPR safeguards (such as Standard Contractual Clauses or applicable adequacy decisions).</p>
+
+          <h2>6. Data Retention</h2>
+          <ul>
+            <li><strong>Sentences sent to the translator:</strong> not stored on the <strong>tIG+</strong> server (transient processing).</li>
+            <li><strong>IP addresses for anti-abuse protection:</strong> up to 60 minutes in volatile memory (RAM) only.</li>
+            <li><strong>On-device history and favorites:</strong> until deleted by the user or upon uninstalling the app.</li>
+            <li><strong>Anonymous ratings:</strong> retained as long as needed to improve translation quality.</li>
+            <li><strong>Reserved accounts and voice recordings:</strong> retained until the contributor requests deletion or the project ends.</li>
+          </ul>
+
+          <h2>7. Links to External Sites and Services</h2>
+          <p>The <em>"Info"</em> and <em>"Regole"</em> tabs include links to external websites (such as Genoese cultural portals, social media pages, or Ko-fi for voluntary support). Opening these links launches your device's external browser under each third party's own privacy policy.</p>
+
+          <h2>8. Your Rights & Account/Data Deletion Requests</h2>
+          <p>Under Articles 15–22 of the GDPR, you have the right to request access, rectification, erasure, restriction, objection, and withdrawal of consent (for voluntary voice recordings), as well as the right to lodge a complaint with the Italian Data Protection Authority (<strong>Garante per la protezione dei dati personali</strong>, <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">www.garanteprivacy.it</a>) or your local supervisory authority.</p>
+          <p><strong>Deleting Reader/Admin accounts and audio files:</strong> reserved account holders may request deactivation and permanent deletion of their account and all associated voice recordings at any time by emailing <a href="mailto:${EMAIL_CONTATTO}">${EMAIL_CONTATTO}</a> with the subject <code>Richiesta cancellazione account/dati tIG+</code> and specifying their username (<code>lastname.firstname</code>). Requests are handled as soon as possible and within 30 days.</p>
+        `
+      }
+    };
+
+    const langWrap = document.getElementById("langWrap");
+    const langBtn = document.getElementById("langBtn");
+    const langMenu = document.getElementById("langMenu");
+    const btnFlag = document.getElementById("btnFlag");
+    const btnLabel = document.getElementById("btnLabel");
+    const contenuto = document.getElementById("contenuto");
+
+    let linguaCorrente = "it";
+
+    function impostaLingua(code) {
+      if (!TESTI[code]) code = "it";
+      linguaCorrente = code;
+      const t = TESTI[code];
+      const info = LINGUE.find(l => l.code === code);
+      document.documentElement.lang = t.htmlLang;
+      document.title = t.pageTitle;
+      btnFlag.innerHTML = FLAGS[code];
+      btnLabel.textContent = info.nome;
+      contenuto.innerHTML = t.body;
+      renderMenu();
+      chiudiMenu();
+    }
+
+    function renderMenu() {
+      langMenu.innerHTML = LINGUE.map(l => `
+        <button type="button" class="lang-opt ${l.code === linguaCorrente ? "attiva" : ""}" data-code="${l.code}" role="option" aria-selected="${l.code === linguaCorrente}">
+          ${FLAGS[l.code]}
+          <span>${l.nome}</span>
+        </button>
+      `).join("");
+      langMenu.querySelectorAll(".lang-opt").forEach(btn => {
+        btn.addEventListener("click", () => impostaLingua(btn.getAttribute("data-code")));
+      });
+    }
+
+    function chiudiMenu() {
+      langMenu.classList.remove("aperto");
+      langBtn.setAttribute("aria-expanded", "false");
+    }
+
+    langBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const aperto = langMenu.classList.toggle("aperto");
+      langBtn.setAttribute("aria-expanded", aperto ? "true" : "false");
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!langWrap.contains(e.target)) chiudiMenu();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") chiudiMenu();
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const qLang = (params.get("lang") || "").toLowerCase();
+    impostaLingua(TESTI[qLang] ? qLang : "it");
+  </script>
+</body>
+</html>
